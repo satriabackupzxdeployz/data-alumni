@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlumniHub - SMP Negeri 9 Tenggarong</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --gradient-secondary: linear-gradient(135deg, #10b981, #059669);
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* Navbar Modern */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--gray) !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section Modern */
+        .hero-section {
+            background: var(--gradient);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="0,0 1000,50 1000,100 0,100"/></svg>');
+            background-size: cover;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-modern {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Cards Modern */
+        .modern-card {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modern-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .modern-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.75rem;
+        }
+
+        /* Alumni Cards */
+        .alumni-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .alumni-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .alumni-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        /* Search & Filter Modern */
+        .search-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-input {
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            padding: 15px 50px 15px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Modal Modern */
+        .modal-content {
+            border: none;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 1.5rem 2rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Upload Area Modern */
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        /* Footer Modern */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer h5 {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Loading Spinner */
+        .loading-pdf {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .spinner-modern {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success Alert Modern */
+        .success-alert {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            max-width: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--secondary);
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            flex: 1;
+            min-width: 80px;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+
+        .btn-pdf {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+        }
+
+        .btn-delete {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Empty State Styling */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-state-title {
+            font-size: 1.5rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .empty-state-text {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .modern-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* Glass Effect */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--light);
+            padding: 4rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Indicator -->
+    <div class="loading-pdf" id="loadingPdf">
+        <div class="text-center">
+            <div class="spinner-modern mb-3"></div>
+            <div>Membuat PDF...</div>
+        </div>
+    </div>
+
+    <!-- Success Alert -->
+    <div class="alert alert-success success-alert" role="alert" id="successAlert">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle me-3 text-success fs-4"></i>
+            <div class="flex-grow-1">
+                <h6 class="alert-heading mb-1 fw-bold">Data Berhasil Disimpan!</h6>
+                <p class="mb-0 small">Data alumni telah berhasil disimpan. <a href="#" class="alert-link fw-bold" id="downloadPdfLink">Download Bukti PDF</a></p>
+            </div>
+            <button type="button" class="btn-close ms-2" onclick="closeAlert()"></button>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap"></i>
+                AlumniHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#alumni">Data Alumni</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Tentang</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <button class="btn btn-modern" data-bs-toggle="modal" data-bs-target="#tambahAlumniModal">
+                            <i class="fas fa-plus me-2"></i>Daftar Alumni
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 fade-in-up">
+                    <h1 class="hero-title">Selamat Datang di <span class="text-warning">AlumniHub</span></h1>
+                    <p class="hero-subtitle">Portal alumni modern SMP Negeri 9 Tenggarong. Mari mulai membangun jaringan alumni dari awal!</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <button class="btn btn-modern" data-bs-toggle="modal" data-bs-target="#tambahAlumniModal">
+                            <i class="fas fa-user-plus me-2"></i>Daftar Sekarang
+                        </button>
+                        <a href="#alumni" class="btn btn-outline-light rounded-pill px-4">
+                            <i class="fas fa-users me-2"></i>Lihat Alumni
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center fade-in-up">
+                    <img src="https://cdn.pixabay.com/photo/2021/08/04/13/06/online-6521720_1280.png" 
+                         alt="Modern Alumni Illustration" class="img-fluid" style="max-height: 400px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalAlumni">0</div>
+                        <div class="stat-label">Total Alumni</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="angkatanTerbanyak">-</div>
+                        <div class="stat-label">Angkatan Terbanyak</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="alumniAktif">0</div>
+                        <div class="stat-label">Alumni Aktif</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="tahunTerdaftar">2024</div>
+                        <div class="stat-label">Tahun Berdiri</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="gradient-text fw-bold display-5 mb-3">Kenapa Bergabung?</h2>
+                <p class="text-muted fs-5">Manfaat bergabung dengan komunitas alumni SMPN 9 Tenggarong</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="modern-card h-100 p-4 text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Jaringan Luas</h5>
+                        <p class="text-muted">Terhubung dengan alumni dari berbagai angkatan dan bidang profesi</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="modern-card h-100 p-4 text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Peluang Karir</h5>
+                        <p class="text-muted">Dapatkan informasi lowongan kerja dan peluang bisnis dari sesama alumni</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="modern-card h-100 p-4 text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Event Eksklusif</h5>
+                        <p class="text-muted">Ikuti berbagai acara reuni, seminar, dan workshop khusus alumni</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alumni Section -->
+    <section id="alumni" class="py-5 bg-light">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h2 class="gradient-text fw-bold display-6 mb-2">Data Alumni</h2>
+                    <p class="text-muted">Mulai bangun database alumni SMPN 9 Tenggarong</p>
+                </div>
+                <button class="btn btn-modern" data-bs-toggle="modal" data-bs-target="#tambahAlumniModal">
+                    <i class="fas fa-plus me-2"></i>Tambah Alumni
+                </button>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="search-container">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <div class="search-box">
+                            <input type="text" class="form-control search-input" id="searchInput" 
+                                   placeholder="Cari alumni berdasarkan nama, angkatan, atau profesi...">
+                            <button class="btn search-btn" id="searchButton">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="filterAngkatan">
+                            <option value="semua" selected>Semua Angkatan</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="filterPekerjaan">
+                            <option value="semua" selected>Semua Profesi</option>
+                            <option value="Pelajar">Pelajar</option>
+                            <option value="Mahasiswa">Mahasiswa</option>
+                            <option value="Bekerja">Bekerja</option>
+                            <option value="Wirausaha">Wirausaha</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State - Ditampilkan saat tidak ada data -->
+            <div class="row" id="empty-state">
+                <div class="col-12">
+                    <div class="modern-card">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="empty-state-title">Database Alumni Masih Kosong</h3>
+                            <p class="empty-state-text">
+                                Saat ini belum ada data alumni yang terdaftar. Jadilah yang pertama mendaftar 
+                                dan mulai bangun jaringan alumni SMP Negeri 9 Tenggarong!
+                            </p>
+                            <button class="btn btn-modern btn-lg" data-bs-toggle="modal" data-bs-target="#tambahAlumniModal">
+                                <i class="fas fa-user-plus me-2"></i>Daftarkan Alumni Pertama
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alumni Grid - Awalnya kosong -->
+            <div class="row g-4" id="alumni-list">
+                <!-- Data alumni akan dimuat di sini melalui JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="gradient-text fw-bold display-6 mb-4">SMP Negeri 9 Tenggarong</h2>
+                    <p class="text-muted mb-4">
+                        Sekolah menengah pertama terkemuka di Tenggarong yang telah mencetak generasi-generasi 
+                        berprestasi. Berkomitmen memberikan pendidikan terbaik untuk membentuk karakter dan 
+                        kemampuan siswa.
+                    </p>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-map-marker-alt text-primary me-3 fs-5"></i>
+                                <div>
+                                    <small class="text-muted">Lokasi</small>
+                                    <p class="mb-0 fw-semibold">Tenggarong, Kaltim</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-graduation-cap text-primary me-3 fs-5"></i>
+                                <div>
+                                    <small class="text-muted">Akreditasi</small>
+                                    <p class="mb-0 fw-semibold">A (Unggul)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-phone text-primary me-3 fs-5"></i>
+                                <div>
+                                    <small class="text-muted">Telepon</small>
+                                    <p class="mb-0 fw-semibold">(0541) 1234567</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-envelope text-primary me-3 fs-5"></i>
+                                <div>
+                                    <small class="text-muted">Email</small>
+                                    <p class="mb-0 fw-semibold">info@smpn9tgr.sch.id</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="modern-card p-4">
+                        <img src="https://via.placeholder.com/600x400/6366f1/ffffff?text=SMPN+9+Tenggarong" 
+                             alt="SMPN 9 Tenggarong" class="img-fluid rounded-3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="text-white">
+                        <i class="fas fa-graduation-cap me-2"></i>AlumniHub
+                    </h5>
+                    <p class="text-light mb-4">
+                        Portal alumni modern SMP Negeri 9 Tenggarong. Menjembatani silaturahmi dan kolaborasi antar alumni.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light fs-5"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5 class="text-white">Menu</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Beranda</a></li>
+                        <li class="mb-2"><a href="#alumni">Data Alumni</a></li>
+                        <li class="mb-2"><a href="#about">Tentang</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="text-white">Kontak</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            Jl. Pendidikan No. 45, Tenggarong
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-phone me-2"></i>
+                            (0541) 1234567
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-envelope me-2"></i>
+                            info@smpn9tgr.sch.id
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="text-white">Newsletter</h5>
+                    <p class="text-light mb-3">Dapatkan update terbaru tentang kegiatan alumni</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Email Anda">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="text-center text-light">
+                <p class="mb-0">&copy; 2024 AlumniHub - SMP Negeri 9 Tenggarong. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Tambah Alumni -->
+    <div class="modal fade" id="tambahAlumniModal" tabindex="-1" aria-labelledby="tambahAlumniModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-white" id="tambahAlumniModalLabel">
+                        <i class="fas fa-user-plus me-2"></i>Form Pendaftaran Alumni
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="alumniForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="nama" class="form-label fw-semibold">Nama Lengkap *</label>
+                                    <input type="text" class="form-control" id="nama" required placeholder="Masukkan nama lengkap">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label fw-semibold">Email *</label>
+                                    <input type="email" class="form-control" id="email" required placeholder="nama@email.com">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="telepon" class="form-label fw-semibold">Nomor WhatsApp</label>
+                                    <input type="tel" class="form-control" id="telepon" placeholder="081234567890">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="angkatan" class="form-label fw-semibold">Tahun Lulus *</label>
+                                    <select class="form-select" id="angkatan" required>
+                                        <option value="" selected disabled>Pilih Tahun Lulus</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                        <option value="2020">2020</option>
+                                        <option value="2019">2019</option>
+                                        <option value="2018">2018</option>
+                                        <option value="2017">2017</option>
+                                        <option value="2016">2016</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="pekerjaan" class="form-label fw-semibold">Status Saat Ini *</label>
+                                    <select class="form-select" id="pekerjaan" required>
+                                        <option value="" selected disabled>Pilih Status</option>
+                                        <option value="Pelajar">Pelajar</option>
+                                        <option value="Mahasiswa">Mahasiswa</option>
+                                        <option value="Bekerja">Bekerja</option>
+                                        <option value="Wirausaha">Wirausaha</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="perusahaan" class="form-label fw-semibold">Instansi</label>
+                                    <input type="text" class="form-control" id="perusahaan" placeholder="Sekolah/Perusahaan/Usaha">
+                                </div>
+                                
+                                <!-- Upload Foto -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Foto Profil</label>
+                                    <div class="upload-area" id="uploadArea">
+                                        <i class="fas fa-cloud-upload-alt fs-2 text-muted mb-2"></i>
+                                        <p class="text-muted mb-1">Klik atau seret foto ke sini</p>
+                                        <small class="text-muted">Format: JPG, PNG (Maks. 2MB)</small>
+                                        <input type="file" id="fotoUpload" accept="image/*" style="display: none;">
+                                    </div>
+                                    <div class="text-center mt-3">
+                                        <img id="photoPreview" class="alumni-photo" src="" alt="Preview Foto" style="display: none;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="alamat" class="form-label fw-semibold">Alamat Lengkap</label>
+                            <textarea class="form-control" id="alamat" rows="2" placeholder="Alamat tempat tinggal saat ini"></textarea>
+                        </div>
+                        <div class="alert alert-info border-0 bg-light">
+                            <small><i class="fas fa-info-circle me-2 text-primary"></i>Data yang Anda berikan akan digunakan untuk keperluan database alumni SMP Negeri 9 Tenggarong.</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-4" id="saveAlumniBtn">
+                        <i class="fas fa-save me-2"></i>Simpan Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data alumni - KOSONG di awal
+        let alumniData = [];
+        let lastAddedAlumni = null;
+
+        // Fungsi untuk menyimpan data ke localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('alumniDataSMP9Tenggarong', JSON.stringify(alumniData));
+        }
+
+        // Fungsi untuk memuat data dari localStorage
+        function loadFromLocalStorage() {
+            const storedData = localStorage.getItem('alumniDataSMP9Tenggarong');
+            if (storedData) {
+                alumniData = JSON.parse(storedData);
+            } else {
+                // DATA KOSONG - tidak ada data contoh
+                alumniData = [];
+                saveToLocalStorage();
+            }
+        }
+
+        // Fungsi untuk update statistik
+        function updateStatistics() {
+            const totalAlumni = alumniData.length;
+            document.getElementById('totalAlumni').textContent = totalAlumni;
+            document.getElementById('alumniAktif').textContent = totalAlumni;
+
+            // Cari angkatan dengan alumni terbanyak
+            if (totalAlumni > 0) {
+                const angkatanCount = {};
+                alumniData.forEach(alumni => {
+                    angkatanCount[alumni.angkatan] = (angkatanCount[alumni.angkatan] || 0) + 1;
+                });
+                
+                let maxAngkatan = '-';
+                let maxCount = 0;
+                for (const [angkatan, count] of Object.entries(angkatanCount)) {
+                    if (count > maxCount) {
+                        maxCount = count;
+                        maxAngkatan = angkatan;
+                    }
+                }
+                document.getElementById('angkatanTerbanyak').textContent = maxAngkatan;
+            } else {
+                document.getElementById('angkatanTerbanyak').textContent = '-';
+            }
+        }
+
+        // Fungsi untuk menampilkan data alumni
+        function displayAlumni(data = alumniData) {
+            const alumniList = document.getElementById('alumni-list');
+            const emptyState = document.getElementById('empty-state');
+            
+            alumniList.innerHTML = '';
+            
+            if (data.length === 0) {
+                emptyState.classList.remove('d-none');
+                alumniList.classList.add('d-none');
+            } else {
+                emptyState.classList.add('d-none');
+                alumniList.classList.remove('d-none');
+                
+                data.forEach(alumni => {
+                    const alumniCard = `
+                        <div class="col-md-6 col-lg-4">
+                            <div class="alumni-card p-4">
+                                <div class="d-flex align-items-start mb-3">
+                                    <img src="${alumni.foto || 'https://via.placeholder.com/80x80/6366f1/ffffff?text=Foto'}" 
+                                         alt="${alumni.nama}" class="alumni-photo me-3">
+                                    <div class="flex-grow-1">
+                                        <h6 class="fw-bold mb-1">${alumni.nama}</h6>
+                                        <span class="badge bg-primary bg-opacity-10 text-primary small">Angkatan ${alumni.angkatan}</span>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <p class="text-muted small mb-1"><i class="fas fa-briefcase me-2"></i>${alumni.pekerjaan}</p>
+                                    <p class="text-muted small mb-0"><i class="fas fa-building me-2"></i>${alumni.perusahaan || '-'}</p>
+                                </div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-action btn-view" onclick="viewAlumni(${alumni.id})">
+                                        <i class="fas fa-eye me-1"></i>Lihat
+                                    </button>
+                                    <button class="btn btn-action btn-pdf" onclick="generateBuktiPDF(${alumni.id})">
+                                        <i class="fas fa-file-pdf me-1"></i>PDF
+                                    </button>
+                                    <button class="btn btn-action btn-delete" onclick="deleteAlumni(${alumni.id})">
+                                        <i class="fas fa-trash me-1"></i>Hapus
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    alumniList.innerHTML += alumniCard;
+                });
+            }
+            
+            updateStatistics();
+        }
+
+        // Fungsi untuk menambah alumni
+        function addAlumni(alumni) {
+            // Generate ID unik
+            alumni.id = Date.now();
+            alumni.tanggalDaftar = new Date().toLocaleDateString('id-ID');
+            alumniData.push(alumni);
+            saveToLocalStorage();
+            displayAlumni();
+            
+            // Simpan data alumni yang baru ditambahkan untuk PDF
+            lastAddedAlumni = alumni;
+            
+            // Tampilkan alert sukses
+            showSuccessAlert();
+            
+            // Tutup modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('tambahAlumniModal'));
+            modal.hide();
+            // Reset form
+            document.getElementById('alumniForm').reset();
+            // Reset foto preview
+            document.getElementById('photoPreview').style.display = 'none';
+            document.getElementById('photoPreview').src = '';
+        }
+
+        // Fungsi untuk menghapus alumni
+        function deleteAlumni(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data alumni ini?')) {
+                alumniData = alumniData.filter(alumni => alumni.id !== id);
+                saveToLocalStorage();
+                displayAlumni();
+            }
+        }
+
+        // Fungsi untuk melihat detail alumni
+        function viewAlumni(id) {
+            const alumni = alumniData.find(a => a.id === id);
+            if (alumni) {
+                const detail = `
+Detail Alumni SMPN 9 Tenggarong:
+
+Nama: ${alumni.nama}
+Email: ${alumni.email}
+Telepon: ${alumni.telepon || '-'}
+Angkatan: ${alumni.angkatan}
+Status: ${alumni.pekerjaan}
+Instansi: ${alumni.perusahaan || '-'}
+Alamat: ${alumni.alamat || '-'}
+Tanggal Daftar: ${alumni.tanggalDaftar}
+                `;
+                alert(detail);
+            }
+        }
+
+        // Fungsi untuk mencari alumni
+        function searchAlumni() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const angkatan = document.getElementById('filterAngkatan').value;
+            const pekerjaan = document.getElementById('filterPekerjaan').value;
+            
+            let filteredData = alumniData.filter(alumni => 
+                alumni.nama.toLowerCase().includes(searchTerm) ||
+                alumni.angkatan.toString().includes(searchTerm) ||
+                alumni.pekerjaan.toLowerCase().includes(searchTerm) ||
+                (alumni.perusahaan && alumni.perusahaan.toLowerCase().includes(searchTerm))
+            );
+            
+            if (angkatan !== 'semua') {
+                filteredData = filteredData.filter(alumni => alumni.angkatan.toString() === angkatan);
+            }
+            
+            if (pekerjaan !== 'semua') {
+                filteredData = filteredData.filter(alumni => alumni.pekerjaan === pekerjaan);
+            }
+            
+            displayAlumni(filteredData);
+        }
+
+        // Fungsi untuk mengonversi gambar ke base64
+        function convertImageToBase64(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                callback(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Fungsi untuk menampilkan alert sukses
+        function showSuccessAlert() {
+            const alert = document.getElementById('successAlert');
+            alert.style.display = 'block';
+            
+            // Set timeout untuk auto close
+            setTimeout(() => {
+                closeAlert();
+            }, 8000);
+        }
+
+        // Fungsi untuk menutup alert
+        function closeAlert() {
+            const alert = document.getElementById('successAlert');
+            alert.style.display = 'none';
+        }
+
+        // Fungsi untuk menampilkan loading
+        function showLoading() {
+            document.getElementById('loadingPdf').style.display = 'flex';
+        }
+
+        // Fungsi untuk menyembunyikan loading
+        function hideLoading() {
+            document.getElementById('loadingPdf').style.display = 'none';
+        }
+
+        // Fungsi untuk generate bukti PDF
+        function generateBuktiPDF(alumniId) {
+            const alumni = alumniData.find(a => a.id === alumniId);
+            if (!alumni) return;
+            
+            showLoading();
+            
+            setTimeout(() => {
+                try {
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF();
+                    
+                    // Header dengan gradient
+                    doc.setFillColor(99, 102, 241);
+                    doc.rect(0, 0, 210, 40, 'F');
+                    
+                    // Logo dan judul
+                    doc.setTextColor(255, 255, 255);
+                    doc.setFontSize(20);
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('SMP NEGERI 9 TENGGARONG', 105, 15, { align: 'center' });
+                    
+                    doc.setFontSize(14);
+                    doc.text('BUKTI REGISTRASI ALUMNI', 105, 25, { align: 'center' });
+                    
+                    // Konten
+                    doc.setTextColor(0, 0, 0);
+                    let yPosition = 60;
+                    
+                    doc.setFontSize(12);
+                    doc.text('Data Alumni Terdaftar:', 20, yPosition);
+                    
+                    yPosition += 20;
+                    
+                    // Data alumni
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('Nama Lengkap:', 20, yPosition);
+                    doc.setFont('helvetica', 'normal');
+                    doc.text(`: ${alumni.nama}`, 60, yPosition);
+                    
+                    yPosition += 10;
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('Email:', 20, yPosition);
+                    doc.setFont('helvetica', 'normal');
+                    doc.text(`: ${alumni.email}`, 60, yPosition);
+                    
+                    yPosition += 10;
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('Angkatan:', 20, yPosition);
+                    doc.setFont('helvetica', 'normal');
+                    doc.text(`: ${alumni.angkatan}`, 60, yPosition);
+                    
+                    yPosition += 10;
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('Status:', 20, yPosition);
+                    doc.setFont('helvetica', 'normal');
+                    doc.text(`: ${alumni.pekerjaan}`, 60, yPosition);
+                    
+                    yPosition += 20;
+                    doc.text('Dokumen ini merupakan bukti sah registrasi alumni', 20, yPosition);
+                    yPosition += 7;
+                    doc.text('SMP Negeri 9 Tenggarong.', 20, yPosition);
+                    
+                    // Tanda tangan
+                    yPosition += 30;
+                    const today = new Date().toLocaleDateString('id-ID');
+                    doc.text(`Tenggarong, ${today}`, 150, yPosition);
+                    yPosition += 20;
+                    doc.text('Kepala Sekolah,', 150, yPosition);
+                    yPosition += 30;
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('Drs. H. Ahmad Fauzi, M.Pd', 150, yPosition);
+                    
+                    // Simpan PDF
+                    doc.save(`Bukti_Alumni_${alumni.nama.replace(/\s+/g, '_')}.pdf`);
+                    
+                    hideLoading();
+                    
+                } catch (error) {
+                    console.error('Error generating PDF:', error);
+                    alert('Terjadi kesalahan saat membuat PDF. Silakan coba lagi.');
+                    hideLoading();
+                }
+            }, 1000);
+        }
+
+        // Fungsi untuk generate PDF setelah tambah data baru
+        function generatePDF() {
+            if (!lastAddedAlumni) return;
+            generateBuktiPDF(lastAddedAlumni.id);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Muat data dari localStorage
+            loadFromLocalStorage();
+            
+            // Tampilkan data alumni (akan kosong)
+            displayAlumni();
+            
+            // Event listener untuk form tambah alumni
+            document.getElementById('saveAlumniBtn').addEventListener('click', function() {
+                const nama = document.getElementById('nama').value;
+                const email = document.getElementById('email').value;
+                const telepon = document.getElementById('telepon').value;
+                const angkatan = document.getElementById('angkatan').value;
+                const pekerjaan = document.getElementById('pekerjaan').value;
+                const perusahaan = document.getElementById('perusahaan').value;
+                const foto = document.getElementById('photoPreview').src;
+                const alamat = document.getElementById('alamat').value;
+                
+                if (nama && email && angkatan && pekerjaan) {
+                    const newAlumni = {
+                        nama,
+                        email,
+                        telepon,
+                        angkatan,
+                        pekerjaan,
+                        perusahaan,
+                        foto,
+                        alamat
+                    };
+                    
+                    addAlumni(newAlumni);
+                } else {
+                    alert('Harap isi semua field yang wajib diisi!');
+                }
+            });
+            
+            // Event listener untuk pencarian
+            document.getElementById('searchButton').addEventListener('click', searchAlumni);
+            document.getElementById('searchInput').addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    searchAlumni();
+                }
+            });
+            
+            // Event listener untuk filter
+            document.getElementById('filterAngkatan').addEventListener('change', searchAlumni);
+            document.getElementById('filterPekerjaan').addEventListener('change', searchAlumni);
+            
+            // Event listener untuk upload foto
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fotoUpload');
+            const photoPreview = document.getElementById('photoPreview');
+            
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    handleFileSelect(e.dataTransfer.files[0]);
+                }
+            });
+            
+            fileInput.addEventListener('change', function() {
+                if (this.files.length) {
+                    handleFileSelect(this.files[0]);
+                }
+            });
+            
+            function handleFileSelect(file) {
+                if (!file.type.match('image.*')) {
+                    alert('Hanya file gambar yang diizinkan!');
+                    return;
+                }
+                
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('Ukuran file maksimal 2MB!');
+                    return;
+                }
+                
+                convertImageToBase64(file, function(base64) {
+                    photoPreview.src = base64;
+                    photoPreview.style.display = 'block';
+                });
+            }
+            
+            // Event listener untuk download PDF
+            document.getElementById('downloadPdfLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                generatePDF();
+                closeAlert();
+            });
+
+            // Smooth scroll untuk navigasi
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
